@@ -1,0 +1,73 @@
+Angular WebSocket Integration Help
+
+Purpose
+- Minimal examples to help your Angular team connect to the AlwaysonDesk WebSocket server (ws://HOST:PORT) and request diagnostics.
+
+Websocket service (src/app/websocket.service.ts)
+------------------------------------------------
+import { Injectable } from '@angular/core';
+import { Subject } from 'rxjs';
+
+@Injectable({ providedIn: 'root' })
+export class WebsocketService {
+  private ws: WebSocket | null = null;
+  public messages = new Subject<string>();
+
+  connect(url = 'ws://localhost:8080') {
+    if (this.ws) return;
+    this.ws = new WebSocket(url);
+    this.ws.onopen = () => console.log('ws open');
+    this.ws.onmessage = ev => this.messages.next(ev.data);
+    this.ws.onclose = () => { this.ws = null; console.log('ws closed'); };
+    this.ws.onerror = err => console.error('ws err', err);
+  }
+
+  send(msg: string) {
+    if (this.ws && this.ws.readyState === WebSocket.OPEN) this.ws.send(msg);
+  }
+
+  close() { if (this.ws) this.ws.close(); }
+}
+
+Component example (src/app/diagnostics/diagnostics.component.ts)
+-------------------------------------------------------------
+import { Component, OnInit } from '@angular/core';
+import { WebsocketService } from '../websocket.service';
+
+@Component({ selector: 'app-diagnostics', template: `
+  <button (click)="request()">Get Diagnostics</button>
+  <pre>{{payload}}</pre>`})
+export class DiagnosticsComponent implements OnInit {
+  payload = '';
+  constructor(private ws: WebsocketService) {}
+  ngOnInit() {
+    this.ws.connect();
+    this.ws.messages.subscribe(m => this.payload = m);
+  }
+  request() { this.ws.send('getDiagnostics'); }
+}
+
+Dev proxy (optional)
+- If frontend dev server is on another port and you want to proxy WS calls, add `proxy.conf.json`:
+  {
+    "/ws": {
+      "target": "ws://localhost:8080",
+      "ws": true,
+      "secure": false,
+      "changeOrigin": true
+    }
+  }
+- Then run `ng serve --proxy-config proxy.conf.json` and connect client to `ws://localhost:4200/ws`.
+
+Production notes
+- Use `wss://` for TLS. Typically terminate TLS at a reverse proxy (nginx, Caddy) and forward plain websocket to the Java daemon.
+- Keep the Angular app separate from the Java project; the daemon is a standalone backend service.
+
+Additional tips
+- Responses may be large; parse JSON incrementally or show a preview in UI.
+- Implement reconnection/backoff in the service for resilience.
+- Consider adding authentication (token in query or subprotocol) before exposing diagnostics in production.
+
+Files added in the repository for quick testing:
+- test-websocket.html — quick manual tester (open in browser)
+- ANGULAR_WEBSOCKET_HELP.txt — this help content

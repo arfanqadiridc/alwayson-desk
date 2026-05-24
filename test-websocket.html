@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AlwaysonDesk WS Test</title>
+  <style>body{font-family:Segoe UI,Arial;margin:20px}button{margin:4px}pre{white-space:pre-wrap;background:#f6f6f6;padding:12px;border:1px solid #ddd}</style>
+</head>
+<body>
+  <h3>AlwaysonDesk WebSocket Test</h3>
+  <div>
+    <label>WS URL: <input id="url" value="ws://localhost:8080" size="30"></label>
+  </div>
+  <div>
+    <button id="btnConnect">Connect</button>
+    <button id="btnDisconnect" disabled>Disconnect</button>
+    <button id="btnDiag" disabled>Get Diagnostics</button>
+    <button id="btnSysInfo" disabled>Get System Info</button>
+    <button id="btnPing" disabled>Ping</button>
+    <button id="btnLogs" disabled>Get Logs</button>
+    <button id="btnShutdown" disabled>Shutdown</button>
+    <button id="btnReboot" disabled>Reboot</button>
+    <label style="margin-left:8px">Custom: <input id="customMsg" size="30" placeholder='{"command":"foo"}'></label>
+    <button id="btnSendCustom" disabled>Send</button>
+    <label style="margin-left:8px">Secret: <input id="secret" size="20" placeholder="optional secret"></label>
+  </div>
+  <div>
+    <pre id="out">Status: idle
+</pre>
+  </div>
+
+  <script>
+    const out = document.getElementById('out');
+    const urlEl = document.getElementById('url');
+    let ws = null;
+
+    function log(s){ out.textContent += s + '\n'; out.scrollTop = out.scrollHeight; }
+
+    document.getElementById('btnConnect').onclick = () => {
+      if (ws) return;
+      const url = urlEl.value;
+      log('Connecting to ' + url);
+      ws = new WebSocket(url);
+      ws.onopen = () => {
+        log('OPEN');
+        document.getElementById('btnDisconnect').disabled = false;
+        document.getElementById('btnDiag').disabled = false;
+        document.getElementById('btnSysInfo').disabled = false;
+        document.getElementById('btnPing').disabled = false;
+        document.getElementById('btnLogs').disabled = false;
+        document.getElementById('btnShutdown').disabled = false;
+        document.getElementById('btnReboot').disabled = false;
+        document.getElementById('btnSendCustom').disabled = false;
+      };
+      ws.onmessage = e => { try { const parsed = JSON.parse(e.data); log(JSON.stringify(parsed, null, 2)); } catch (ex) { log('MSG: ' + e.data); } };
+      ws.onerror = e => log('ERROR');
+      ws.onclose = () => { log('CLOSED'); ws = null; document.getElementById('btnDisconnect').disabled = true; document.getElementById('btnDiag').disabled = true; };
+    };
+
+    document.getElementById('btnDisconnect').onclick = () => { if (ws) ws.close(); };
+
+    function sendCommand(cmd, extra) {
+      if (!ws || ws.readyState !== WebSocket.OPEN) { log('Not connected'); return; }
+      const secret = document.getElementById('secret').value;
+      const obj = Object.assign({ command: cmd }, extra || {});
+      if (secret) obj.secret = secret;
+      const txt = JSON.stringify(obj);
+      log('Sending: ' + txt);
+      ws.send(txt);
+    }
+
+    document.getElementById('btnDiag').onclick = () => { sendCommand('getDiagnostics'); };
+
+    document.getElementById('btnSysInfo').onclick = () => { sendCommand('getSystemInfo'); };
+
+    document.getElementById('btnPing').onclick = () => { sendCommand('ping'); };
+
+    document.getElementById('btnLogs').onclick = () => { sendCommand('getLogs'); };
+
+    document.getElementById('btnShutdown').onclick = () => {
+      if (!confirm('Confirm shutdown command?')) return;
+      sendCommand('shutdown');
+    };
+
+    document.getElementById('btnReboot').onclick = () => {
+      if (!confirm('Confirm reboot command?')) return;
+      sendCommand('reboot');
+    };
+
+    document.getElementById('btnSendCustom').onclick = () => {
+      if (!ws || ws.readyState !== WebSocket.OPEN) { log('Not connected'); return; }
+      const txt = document.getElementById('customMsg').value;
+      if (!txt) { log('Custom message empty'); return; }
+      try {
+        const obj = JSON.parse(txt);
+        const secret = document.getElementById('secret').value;
+        if (secret && !obj.secret) obj.secret = secret;
+        const out = JSON.stringify(obj);
+        log('Sending custom JSON: ' + out);
+        ws.send(out);
+      } catch (ex) {
+        // treat as command string
+        sendCommand(txt);
+      }
+    };
+  </script>
+</body>
+</html>

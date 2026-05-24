@@ -1,0 +1,2 @@
+Error: Could not find or load main class alwayson.desk.AlwaysonDesk
+Caused by: java.lang.ClassNotFoundException: alwayson.desk.AlwaysonDesk

@@ -1,0 +1,45 @@
+[2026-05-24 12:19:57] [main] INFO Starting AlwaysonDesk on port 8080 allowedHosts=[127.0.0.1, ::1, localhost] shutdownEnabled=false
+[2026-05-24 12:19:57] [main] INFO AlwaysonDesk WebSocket server started on port 8080
+[2026-05-24 12:19:57] [WebSocketServer-Acceptor] INFO Listening on port 8080 on loopback only
+[2026-05-24 12:20:17] [WebSocketServer-Acceptor] INFO Accepted connection from 127.0.0.1
+[2026-05-24 12:20:17] [WebSocketClient-127.0.0.1] INFO Handshake start for 127.0.0.1
+[2026-05-24 12:20:17] [WebSocketClient-127.0.0.1] INFO Handshake completed for 127.0.0.1
+[2026-05-24 12:21:03] [WebSocketServer-Acceptor] INFO Accepted connection from 127.0.0.1
+[2026-05-24 12:21:03] [WebSocketClient-127.0.0.1] INFO Handshake start for 127.0.0.1
+[2026-05-24 12:21:03] [WebSocketClient-127.0.0.1] INFO Handshake completed for 127.0.0.1
+[2026-05-24 12:21:06] [WebSocketClient-127.0.0.1] INFO Request from 127.0.0.1: getDiagnostics
+[2026-05-24 12:21:08] [WebSocketClient-127.0.0.1] INFO Response to 127.0.0.1: {   "timestamp": "2026-05-24T07:21:06.453734900Z",   "osName": "Windows 11",   "osVersion": "10.0",   "osArch": "amd64",   "javaVersion": "21.0.10",   "javaVendor": "Oracle Corporation",   "availableP... (17038 bytes)
+[2026-05-24 12:46:06] [main] INFO Starting AlwaysonDesk on port 8080 allowedHosts=[127.0.0.1, ::1, localhost] shutdownEnabled=true
+[2026-05-24 12:46:06] [main] INFO AlwaysonDesk WebSocket server started on port 8080
+[2026-05-24 12:46:06] [WebSocketServer-Acceptor] ERROR WebSocket server failed - java.net.BindException: Address already in use: bind
+java.net.BindException: Address already in use: bind
+	at java.base/sun.nio.ch.Net.bind0(Native Method)
+	at java.base/sun.nio.ch.Net.bind(Net.java:573)
+	at java.base/sun.nio.ch.Net.bind(Net.java:562)
+	at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636)
+	at java.base/java.net.ServerSocket.bind(ServerSocket.java:391)
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:278)
+	at alwayson.desk.WebSocketServer.runServer(WebSocketServer.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[2026-05-24 12:46:29] [main] INFO Starting AlwaysonDesk on port 8080 allowedHosts=[127.0.0.1, ::1, localhost] shutdownEnabled=true
+[2026-05-24 12:46:29] [main] INFO AlwaysonDesk WebSocket server started on port 8080
+[2026-05-24 12:46:29] [WebSocketServer-Acceptor] INFO Listening on port 8080 on loopback only
+[2026-05-24 12:49:48] [main] INFO Starting AlwaysonDesk on port 8080 allowedHosts=[127.0.0.1, ::1, localhost] shutdownEnabled=false
+[2026-05-24 12:49:48] [main] INFO AlwaysonDesk WebSocket server started on port 8080
+[2026-05-24 12:49:48] [WebSocketServer-Acceptor] ERROR WebSocket server failed - java.net.BindException: Address already in use: bind
+java.net.BindException: Address already in use: bind
+	at java.base/sun.nio.ch.Net.bind0(Native Method)
+	at java.base/sun.nio.ch.Net.bind(Net.java:573)
+	at java.base/sun.nio.ch.Net.bind(Net.java:562)
+	at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636)
+	at java.base/java.net.ServerSocket.bind(ServerSocket.java:391)
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:278)
+	at alwayson.desk.WebSocketServer.runServer(WebSocketServer.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[2026-05-24 12:50:15] [WebSocketServer-Acceptor] INFO Accepted connection from 127.0.0.1
+[2026-05-24 12:56:40] [main] INFO Starting AlwaysonDesk on port 8080 allowedHosts=[127.0.0.1, ::1, localhost] shutdownEnabled=true
+[2026-05-24 12:56:40] [main] INFO AlwaysonDesk WebSocket server started on port 8080
+[2026-05-24 12:56:40] [WebSocketServer-Acceptor] INFO Listening on port 8080 on loopback only
+[2026-05-24 12:58:14] [main] INFO Starting AlwaysonDesk on port 8081 allowedHosts=[127.0.0.1, ::1, localhost] shutdownEnabled=true secret-protected
+[2026-05-24 12:58:14] [main] INFO AlwaysonDesk WebSocket server started on port 8081
+[2026-05-24 12:58:14] [WebSocketServer-Acceptor] INFO Listening on port 8081 on loopback only

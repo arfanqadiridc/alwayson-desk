@@ -1,0 +1,4 @@
+D:\Misc\alwayson-desk\src\alwayson\desk\AlwaysonDesk.java
+D:\Misc\alwayson-desk\src\alwayson\desk\AppLogger.java
+D:\Misc\alwayson-desk\src\alwayson\desk\Diagnostics.java
+D:\Misc\alwayson-desk\src\alwayson\desk\WebSocketServer.java
